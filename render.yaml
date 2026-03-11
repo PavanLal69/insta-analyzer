@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: insta-analyzer-python
+    runtime: docker
+    dockerfilePath: ./python-server/Dockerfile
+    dockerContext: ./python-server
+    envVars:
+      - key: IG_OPERATOR_USERNAME
+        sync: false
+      - key: IG_OPERATOR_PASSWORD
+        sync: false
+    disk:
+      name: session-store
+      mountPath: /app
+      sizeGB: 1
